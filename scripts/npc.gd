@@ -12,16 +12,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		scan_heartbeat()
 
 func scan_heartbeat() -> void: 
-	print("scanning...")
-	if heartbeat == 0:
-		print("Warning no heartbeat detecetd")
-	elif heartbeat > 150:
-		print("Anomaly", heartbeat, " BPM")
-	else:
-		print("Normal human pulse", heartbeat, " BPM")
+	var hud = get_tree().current_scene.get_node("ScannerHUD")
+	hud.show_scan(npcName, heartbeat)
 	
 func _on_scanner_zone_body_entered(body: Node2D) -> void:
-	print("in zone (error checking only get rid of this)")
 	if body.name == "Player":
 		player_near = true
 		print("Press E to scan ", npcName)
@@ -29,3 +23,5 @@ func _on_scanner_zone_body_entered(body: Node2D) -> void:
 func _on_scanner_zone_body_exited(body: Node2D) -> void:
 	if body.name == "Player":
 		player_near = false 
+		var hud = get_tree().current_scene.get_node("ScannerHUD")
+		hud.hide_scan()

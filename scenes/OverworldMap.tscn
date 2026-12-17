@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bl8wsxlovr8to" path="res://scenes/Player.tscn" id="1_qugf4"]
 [ext_resource type="PackedScene" uid="uid://v62xltdkug5t" path="res://scenes/NPC.tscn" id="2_hi50f"]
+[ext_resource type="PackedScene" uid="uid://bw17m2txaa11d" path="res://scenes/ScannerHUD.tscn" id="3_jytgh"]
 
 [node name="OverworldMap" type="Node2D" unique_id=2067236186]
 
@@ -9,3 +10,5 @@
 
 [node name="NPC" parent="." unique_id=1003056711 instance=ExtResource("2_hi50f")]
 position = Vector2(446, 39)
+
+[node name="ScannerHUD" parent="." unique_id=948648340 instance=ExtResource("3_jytgh")]

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bw17m2txaa11d"]
+
+[ext_resource type="Script" uid="uid://y53m5gwcs6e5" path="res://scripts/scanner_hud.gd" id="1_j40i5"]
+
+[node name="ScannerHUD" type="CanvasLayer" unique_id=948648340]
+script = ExtResource("1_j40i5")
+
+[node name="ScannerBox" type="Panel" parent="." unique_id=478222092]
+offset_left = 182.0
+offset_top = 350.0
+offset_right = 520.0
+offset_bottom = 399.0
+
+[node name="StatusLabel" type="Label" parent="ScannerBox" unique_id=2052981163]
+layout_mode = 0
+offset_right = 341.0
+offset_bottom = 51.0
+autowrap_mode = 3
