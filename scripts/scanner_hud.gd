@@ -17,7 +17,7 @@ func show_scan(npcName: String, bpm: int) -> void:
 		#where you can update ur tech
 		if bpm == 0:
 			status_label.text = "PULSE: 0 NPM - Possible demon"
-		
+		#add npc name to the message
 		elif bpm > 150: 
 			status_label.text = "PULSE: " + str(bpm) + " - Possible Anomaly"
 		
