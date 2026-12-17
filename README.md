@@ -12,4 +12,5 @@ More urban fantasy, tilemap game. Quests can be looking for supernatural
 distortions, and there's scanners that can check if there's a heartbeat in a 
 person, etc. 
 
-To start coding I need to know what 
+To start coding I need to know what scenes are needed to make. 
+To start I'll start making a character. then i need wasd, camera, and a layer i think

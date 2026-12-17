@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://0rrub85sobvj"]
+
+[ext_resource type="PackedScene" uid="uid://bl8wsxlovr8to" path="res://scenes/Player.tscn" id="1_qugf4"]
+
+[node name="OverworldMap" type="Node2D" unique_id=2067236186]
+
+[node name="Player" parent="." unique_id=1766837247 instance=ExtResource("1_qugf4")]

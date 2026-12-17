@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Humanisticamente"
+run/main_scene="uid://0rrub85sobvj"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
