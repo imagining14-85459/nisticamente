@@ -16,13 +16,13 @@ func show_scan(npcName: String, bpm: int) -> void:
 		#and so that way we can add a game progression thing 
 		#where you can update ur tech
 		if bpm == 0:
-			status_label.text = "PULSE: 0 NPM - Possible demon"
+			status_label.text = "PULSE: 0 BPM - Possible demon"
 		#add npc name to the message
 		elif bpm > 150: 
-			status_label.text = "PULSE: " + str(bpm) + " - Possible Anomaly"
-		
+			status_label.text = "PULSE: " + str(bpm) + " BPM - Possible Anomaly"
+		#somehow need to randomize heartbeat
 		else:
-			status_label.text = "PULSE: " + str(bpm) + " - Normal"
+			status_label.text = "PULSE: " + str(bpm) + " BPM - Normal"
 
 func hide_scan() -> void:
 	scanner_box.visible = false
