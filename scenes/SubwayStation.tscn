@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cd4lf134medkc"]
+
+[ext_resource type="PackedScene" uid="uid://bl8wsxlovr8to" path="res://scenes/Player.tscn" id="1_m3dkk"]
+[ext_resource type="PackedScene" uid="uid://v62xltdkug5t" path="res://scenes/NPC.tscn" id="2_7lpwb"]
+[ext_resource type="PackedScene" uid="uid://bw17m2txaa11d" path="res://scenes/ScannerHUD.tscn" id="3_w421l"]
+
+[node name="OverworldMap" type="Node2D" unique_id=2067236186]
+
+[node name="Player" parent="." unique_id=1766837247 instance=ExtResource("1_m3dkk")]
+
+[node name="NPC" parent="." unique_id=1003056711 instance=ExtResource("2_7lpwb")]
+position = Vector2(446, 39)
+
+[node name="ScannerHUD" parent="." unique_id=948648340 instance=ExtResource("3_w421l")]

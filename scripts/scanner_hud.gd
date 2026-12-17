@@ -3,18 +3,30 @@ extends CanvasLayer
 @onready var scanner_box: Panel = $ScannerBox
 @onready var status_label: Label = $ScannerBox/StatusLabel
 @onready var confront_button: Button = $ScannerBox/ConfrontButton
+@onready var scan_button: Button = $ScannerBox/ScanButton
+
+var active_npc: Node2D = null
 
 func _ready() -> void:
 	scanner_box.visible = false
 	confront_button.visible = false
+	scan_button.visible = false
 
 func show_message(msg: String) -> void:
 	scanner_box.visible = true
 	confront_button.visible = false
+	scan_button.visible = false
 	status_label.text = msg
+
+func show_dialogue(text_line: String) -> void:
+	scanner_box.visible = true 
+	confront_button.visible = false 
+	scan_button.visible = true 
+	status_label.text = text_line + "\n\n[Press E for next line]"
 	
 func show_scan(npcName: String, identity: String, max_hp: int, bpm: int) -> void:
 		scanner_box.visible = true
+		scan_button.visible = false
 		# in the future, make this scanner be an ability u have to unlock
 		#or don't have unlimited usage of it
 		#based on your level then scanner usage can increase
@@ -40,6 +52,13 @@ func show_scan(npcName: String, identity: String, max_hp: int, bpm: int) -> void
 func hide_scan() -> void:
 	scanner_box.visible = false
 	confront_button.visible = false
+	scan_button.visible = false
+	active_npc = null
 
 func _on_confront_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/BattleScene.tscn")
+
+
+func _on_scan_button_pressed() -> void:
+	if active_npc != null:
+		active_npc.scan_heartbeat()

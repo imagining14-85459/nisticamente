@@ -10,13 +10,17 @@ extends CharacterBody2D
 @export var is_hostile: bool = false
 #(if its hostile u gotta try to sneak past it)
 #or that gangsta gon jump you
+@export_multiline var dialogue_lines: Array[String] = [
+	"Placeholder line 1",
+	"Place holding line 2"
+]
 
 # WHATS NEEDED: adding spawn variables so NPC's are either waiting to battle,
 #useless, there for a reason, for a mission, are monsters, or a humans
 #some monsters aren't even disguised, they just come at you for the sake of your
 #humanity. 
 var player_near: bool = false
-
+var current_line: int = 0
 func _ready() -> void:
 	if identity == "Auto":
 		var roll:= randf()
@@ -43,8 +47,16 @@ func _ready() -> void:
 		
 func _unhandled_input(event: InputEvent) -> void:
 	if player_near and not is_hostile and event.is_action_pressed("interact"):
-		scan_heartbeat()
+		talk()
 
+func talk() -> void:
+	var hud = get_tree().current_scene.get_node("ScannerHUD")
+	hud.active_npc = self 
+	if dialogue_lines.size() > 0:
+		var line_text := npcName + " : \"" + dialogue_lines[current_line] + "\""
+		hud.show_dialogue(line_text)
+		#remember to check logic in case this doesn't rope back to beginning
+		current_line = (current_line + 1) % dialogue_lines.size()
 func scan_heartbeat() -> void: 
 	var hud = get_tree().current_scene.get_node("ScannerHUD")
 	
@@ -73,7 +85,7 @@ func _on_scanner_zone_body_entered(body: Node2D) -> void:
 		GameState.current_enemy_name = npcName
 		GameState.current_enemy_identity = identity
 		GameState.current_enemy_hp = max_hp
-		get_tree().change_scene_to_file("res://scenes/Battlescene.tscn")
+		get_tree().change_scene_to_file("res://scenes/BattleScene.tscn")
 	else:
 		hud.show_message("[Press E to scan " + npcName +"]")
 	

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bl8wsxlovr8to" path="res://scenes/Player.tscn" id="1_qugf4"]
 [ext_resource type="PackedScene" uid="uid://v62xltdkug5t" path="res://scenes/NPC.tscn" id="2_hi50f"]
 [ext_resource type="PackedScene" uid="uid://bw17m2txaa11d" path="res://scenes/ScannerHUD.tscn" id="3_jytgh"]
+[ext_resource type="Script" uid="uid://d0p85ec5vdkjp" path="res://scripts/crowd_spawner.gd" id="4_jyxmx"]
 
 [node name="OverworldMap" type="Node2D" unique_id=2067236186]
 
@@ -12,3 +13,23 @@
 position = Vector2(446, 39)
 
 [node name="ScannerHUD" parent="." unique_id=948648340 instance=ExtResource("3_jytgh")]
+
+[node name="CrowdSpawner" type="Marker2D" parent="." unique_id=297962772]
+position = Vector2(751, 393)
+script = ExtResource("4_jyxmx")
+npc_scene = ExtResource("2_hi50f")
+
+[node name="CrowdSpawner2" type="Marker2D" parent="." unique_id=338981497]
+position = Vector2(-321, -134)
+script = ExtResource("4_jyxmx")
+npc_scene = ExtResource("2_hi50f")
+
+[node name="CrowdSpawner3" type="Marker2D" parent="." unique_id=1725110533]
+position = Vector2(-24, 381)
+script = ExtResource("4_jyxmx")
+npc_scene = ExtResource("2_hi50f")
+
+[node name="CrowdSpawner4" type="Marker2D" parent="." unique_id=287431279]
+position = Vector2(-401, 303)
+script = ExtResource("4_jyxmx")
+npc_scene = ExtResource("2_hi50f")

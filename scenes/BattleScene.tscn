@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c0kk68txvgffm"]
 
-[ext_resource type="Script" uid="uid://dsfeteb8fqdju" path="res://battle_scene.gd" id="1_fw8re"]
+[ext_resource type="Script" uid="uid://dsfeteb8fqdju" path="res://battle_scene.gd" id="1_idkgt"]
 
 [node name="BattleScene" type="Control" unique_id=577714895]
 layout_mode = 3
@@ -9,7 +9,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_fw8re")
+script = ExtResource("1_idkgt")
 
 [node name="Enemy Label" type="Label" parent="." unique_id=1403126969]
 layout_mode = 0

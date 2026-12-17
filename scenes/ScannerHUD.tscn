@@ -27,4 +27,11 @@ offset_right = 341.0
 offset_bottom = 50.0
 text = "Confront"
 
+[node name="ScanButton" type="Button" parent="ScannerBox" unique_id=1473383171]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Scan Pulse"
+
 [connection signal="pressed" from="ScannerBox/ConfrontButton" to="." method="_on_confront_button_pressed"]
+[connection signal="pressed" from="ScannerBox/ScanButton" to="." method="_on_scan_button_pressed"]
