@@ -5,7 +5,7 @@ extends CharacterBody2D
 func _physics_process(_delta: float) -> void:
 	# Get left/right and up/down arrow input from arrow keys
 	#map this in seetings before u forget
-	var inputDirection := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var inputDirection := Input.get_vector("left", "right", "up", "down")
 	
 	# velocity and moving function
 	velocity = inputDirection * speed

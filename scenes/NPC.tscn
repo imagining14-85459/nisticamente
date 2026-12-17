@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://v62xltdkug5t"]
+
+[ext_resource type="Script" uid="uid://b6y2y6k2t3xcj" path="res://scripts/npc.gd" id="1_6xvi5"]
+[ext_resource type="Texture2D" uid="uid://bx1p11becablo" path="res://icon.svg" id="2_ktgr7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xrivr"]
+
+[node name="NPC" type="CharacterBody2D" unique_id=1003056711]
+script = ExtResource("1_6xvi5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1653443397]
+texture = ExtResource("2_ktgr7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=114806409]
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="ScannerZone" type="Area2D" parent="." unique_id=1187029979]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScannerZone" unique_id=1102709698]
+shape = SubResource("CircleShape2D_xrivr")
+
+[connection signal="body_entered" from="ScannerZone" to="." method="_on_scanner_zone_body_entered"]
+[connection signal="body_exited" from="ScannerZone" to="." method="_on_scanner_zone_body_exited"]
