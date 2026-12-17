@@ -14,3 +14,5 @@ person, etc.
 
 To start coding I need to know what scenes are needed to make. 
 To start I'll start making a character. then i need wasd, camera, and a layer i think
+
+current error: player_near variable is still not moving close enuff and so the collision body isnt triggering, still new to game dev so i gotta fix that
