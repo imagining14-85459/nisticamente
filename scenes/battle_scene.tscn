@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://c0kk68txvgffm"]
+
+[ext_resource type="Script" uid="uid://dsfeteb8fqdju" path="res://battle_scene.gd" id="1_fw8re"]
+
+[node name="BattleScene" type="Control" unique_id=577714895]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fw8re")
+
+[node name="Enemy Label" type="Label" parent="." unique_id=1403126969]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="PlayerLabel" type="Label" parent="." unique_id=1882021747]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="BattleLog" type="Label" parent="." unique_id=947069190]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="MoveButtons" type="HBoxContainer" parent="." unique_id=1218274612]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BindingButton" type="Button" parent="MoveButtons" unique_id=1769617562]
+layout_mode = 2
+text = "Binding spell"
+
+[node name="AstralButton" type="Button" parent="MoveButtons" unique_id=658287863]
+layout_mode = 2
+text = "Astral Spell"
+
+[node name="PurgeButton" type="Button" parent="MoveButtons" unique_id=1777711232]
+layout_mode = 2
+text = "Purge Humanity"
+
+[node name="FleeButton" type="Button" parent="MoveButtons" unique_id=21186917]
+layout_mode = 2
+text = "Retreat"
