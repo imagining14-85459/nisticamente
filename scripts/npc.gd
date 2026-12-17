@@ -5,7 +5,7 @@ extends CharacterBody2D
 #demon or human or god or smth
 @export var heartbeat: int = 0 
 
-var player_near: bool = false
+var player_near: bool = true
 
 func _unhandled_input(event: InputEvent) -> void:
 	if player_near and event.is_action_pressed("interact"):
@@ -21,10 +21,11 @@ func scan_heartbeat() -> void:
 		print("Normal human pulse", heartbeat, " BPM")
 	
 func _on_scanner_zone_body_entered(body: Node2D) -> void:
+	print("in zone (error checking only get rid of this)")
 	if body.name == "Player":
 		player_near = true
-		print("Press E to scan", npcName)
+		print("Press E to scan ", npcName)
 	
 func _on_scanner_zone_body_exited(body: Node2D) -> void:
 	if body.name == "Player":
-		player_near = false
+		player_near = false 

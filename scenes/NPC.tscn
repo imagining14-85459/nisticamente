@@ -6,11 +6,14 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xrivr"]
+radius = 228.29
 
 [node name="NPC" type="CharacterBody2D" unique_id=1003056711]
 script = ExtResource("1_6xvi5")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1653443397]
+position = Vector2(0.5, 4)
+scale = Vector2(1.0078125, 1.0625)
 texture = ExtResource("2_ktgr7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=114806409]
