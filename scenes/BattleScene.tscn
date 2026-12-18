@@ -1,17 +1,21 @@
 [gd_scene format=3 uid="uid://c0kk68txvgffm"]
 
-[ext_resource type="Script" uid="uid://dsfeteb8fqdju" path="res://battle_scene.gd" id="1_idkgt"]
+[ext_resource type="Script" uid="uid://dsfeteb8fqdju" path="res://scripts/battle_scene.gd" id="1_ltshs"]
 
 [node name="BattleScene" type="Control" unique_id=577714895]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = -1.0
+offset_right = 3.0
+offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_idkgt")
+script = ExtResource("1_ltshs")
 
-[node name="Enemy Label" type="Label" parent="." unique_id=1403126969]
+[node name="EnemyLabel" type="Label" parent="." unique_id=1403126969]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
@@ -28,8 +32,10 @@ offset_bottom = 23.0
 
 [node name="MoveButtons" type="HBoxContainer" parent="." unique_id=1218274612]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 135.0
+offset_top = 308.0
+offset_right = 549.0
+offset_bottom = 348.0
 
 [node name="BindingButton" type="Button" parent="MoveButtons" unique_id=1769617562]
 layout_mode = 2

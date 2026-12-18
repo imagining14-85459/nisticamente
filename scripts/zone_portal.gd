@@ -11,7 +11,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if target_zone_name in GameState.unlocked_zones:
 		GameState.current_zone = target_zone_name
 		GameState.zone_danger = new_zone_danger
-		get_tree().change_scene_to_file(target_scene_path)
+		get_tree().call_deferred("change_scene_to_file", target_scene_path)
 	else:
 		var hud = get_tree().current_scene.get_node("ScannerHUD")
 		hud.show_message("AREA LOCKED (" + target_zone_name + " requires clearance.")

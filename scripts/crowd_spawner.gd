@@ -11,16 +11,14 @@ func _ready() -> void:
 	rando.position = global_position
 	rando.identity = "Auto"
 	
-	#even if it rolls auto could be disguised
+	#even if it rolls auto, it could be disguised, street anomaly
 	if monster_chance > randf():
 		rando.is_hostile = true
 		rando.npcName = "Street Anomaly"
 	else:
 		rando.is_hostile = false
 		rando.npcName = "Passerby"
-	get_parent().add_child.call_deferred(rando)
+	get_parent().add_child.call_deferred(rando)                      
+	
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	

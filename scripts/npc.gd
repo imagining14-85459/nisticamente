@@ -44,7 +44,8 @@ func _ready() -> void:
 	elif identity == "God":
 		heartbeat = randi_range(180, 300)
 		max_hp = 160
-		
+	if is_hostile:
+		$Sprite2D.modulate = Color(1, 0.3, 0.3)	
 func _unhandled_input(event: InputEvent) -> void:
 	if player_near and not is_hostile and event.is_action_pressed("interact"):
 		talk()
@@ -90,6 +91,8 @@ func _on_scanner_zone_body_entered(body: Node2D) -> void:
 		hud.show_message("[Press E to scan " + npcName +"]")
 	
 func _on_scanner_zone_body_exited(body: Node2D) -> void:
+	if not is_inside_tree():
+		return
 	if body.name == "Player":
 		player_near = false 
-		get_tree().current_scene.get_node("ScannerHUD").hide_scan()
+		get_tree().call_deferred("change_scene_to_file", "res://scenes/BattleScene.tscn")

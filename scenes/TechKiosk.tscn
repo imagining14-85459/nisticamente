@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dsmhsugqqn458"]
+
+[ext_resource type="Script" uid="uid://8ts0urfg3k4f" path="res://scripts/tech_kiosk.gd" id="1_gd7qk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+
+[node name="TechKiosk" type="Area2D" unique_id=1531044804]
+script = ExtResource("1_gd7qk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=797174543]
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=71593502]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.81692755, 0.9281707, 0.87997097, 1)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
