@@ -20,7 +20,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			hud.show_message("Need " + str(recharge_cost) + " Currency to recharge! (You have: " + str(GameState.currency) + ")") 
 	#will add different input later, i dont like this but you press U for now
-	if event is InputEventKey and event.pressed and event.keycode == KEY_U:
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_U:
 		if GameState.currency >= upgrade_cost:
 			GameState.currency -= upgrade_cost
 			GameState.scanner_tier += 1
