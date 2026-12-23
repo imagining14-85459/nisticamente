@@ -93,6 +93,7 @@ func _on_scanner_zone_body_entered(body: Node2D) -> void:
 func _on_scanner_zone_body_exited(body: Node2D) -> void:
 	if not is_inside_tree():
 		return
-	if body.name == "Player":
+	if body.is_in_group("player"):
 		player_near = false 
-		get_tree().call_deferred("change_scene_to_file", "res://scenes/BattleScene.tscn")
+		var hud = get_tree().current_scene.get_node("ScannerHUD")
+		hud.hide_scan()
